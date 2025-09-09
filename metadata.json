@@ -1,0 +1,5 @@
+{
+  "name": "Ima-Gen Studio",
+  "description": "An advanced image generation and editing application using the Gemini API. Create stunning visuals from text prompts, edit them with further instructions, and manage your creative sessions with save and load functionality.",
+  "requestFramePermissions": []
+}
