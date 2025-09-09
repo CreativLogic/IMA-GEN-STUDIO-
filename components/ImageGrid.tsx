@@ -1,45 +1,31 @@
-
+// FIX: Implemented the ImageGrid component from scratch to replace placeholder content.
 import React from 'react';
-import Spinner from './Spinner';
+import type { EditingImageState } from '../types';
 
 interface ImageGridProps {
-  images: string[];
-  onImageClick: (imgSrc: string, index: number) => void;
-  loading: boolean;
+  images: { src: string; base64Data: string; mimeType: string; }[];
+  onImageClick: (image: EditingImageState) => void;
 }
 
-const ImageGrid: React.FC<ImageGridProps> = ({ images, onImageClick, loading }) => {
-  if (loading) {
-    return (
-      <div className="mt-8 text-center">
-        <Spinner />
-        <p className="text-lg text-gray-400 mt-4">Generating your images, please wait...</p>
-      </div>
-    );
-  }
-
+const ImageGrid: React.FC<ImageGridProps> = ({ images, onImageClick }) => {
   if (images.length === 0) {
     return null;
   }
 
   return (
-    <div className="mt-8">
-      <h2 className="text-2xl font-bold text-gray-200 mb-4">Generated Images</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {images.map((imgSrc, index) => (
-          <div key={index} className="relative group overflow-hidden rounded-lg aspect-square">
-            <img
-              src={imgSrc}
-              alt={`Generated image ${index + 1}`}
-              onClick={() => onImageClick(imgSrc, index)}
-              className="w-full h-full object-cover rounded-lg border-2 border-gray-700 transition-transform duration-300 ease-in-out group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 cursor-pointer" onClick={() => onImageClick(imgSrc, index)}>
-                <p className="text-white text-lg font-semibold">Click to Edit</p>
-            </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      {images.map((image, index) => (
+        <div key={index} className="relative group overflow-hidden rounded-lg aspect-square cursor-pointer shadow-lg hover:shadow-purple-500/30 transition-shadow" onClick={() => onImageClick(image)}>
+          <img
+            src={image.src}
+            alt={`Generated image ${index + 1}`}
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4">
+            <p className="text-white text-lg font-semibold text-center">Click to Edit</p>
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
   );
 };
